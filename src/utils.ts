@@ -1,0 +1,9 @@
+import {PythonRandom,type ReducedTrialRow} from "psyflow-web";
+export interface Item{item_id:string;word:string;item_role:"target"|"distractor";memory_cue:string}
+export interface TrialPlan extends Item{phase:"study"|"recognition";condition:string;condition_id:string;trial_index_in_block:number;is_old:boolean;correct_key:"f"|"j"}
+function seed(n:number,l:string){let h=n>>>0;for(const c of l){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}return h;}
+export function validateItems(r:Item[]){if(r.length!==120||new Set(r.map(x=>x.word)).size!==120)throw new Error("pool must contain 120 unique words");return r;}
+export function studyPlans(r:Item[],n:number,s:number):TrialPlan[]{const x=[...r.filter(i=>i.memory_cue==="remember").slice(0,n),...r.filter(i=>i.memory_cue==="forget").slice(0,n)];return new PythonRandom(seed(s,"study")).shuffle(x).map((i,k)=>({...i,phase:"study",condition:i.memory_cue,condition_id:`study_${i.item_id}`,trial_index_in_block:k,is_old:true,correct_key:"f"}));}
+export function testPlans(r:Item[],study:TrialPlan[],n:number,s:number):TrialPlan[]{const ids=new Set(study.map(x=>x.item_id)),x=[...r.filter(i=>ids.has(i.item_id)),...r.filter(i=>i.item_role==="distractor").slice(0,n)];return new PythonRandom(seed(s,"test")).shuffle(x).map((i,k)=>({...i,phase:"recognition",condition:"recognition",condition_id:`recognition_${i.item_id}`,trial_index_in_block:k,is_old:i.item_role==="target",correct_key:i.item_role==="target"?"f":"j"}));}
+export function summary(rows:ReducedTrialRow[]){const r=rows.filter(x=>x.phase==="recognition"),rate=(cue:string)=>{const g=r.filter(x=>x.is_old===true&&x.memory_cue===cue);return g.length?g.filter(x=>x.outcome==="hit").length/g.length:0;},fresh=r.filter(x=>x.is_old===false),fa=fresh.length?fresh.filter(x=>x.outcome==="false_alarm").length/fresh.length:0,remember=rate("remember"),forget=rate("forget");return{remember,forget,effect:remember-forget,false_alarm:fa};}
+

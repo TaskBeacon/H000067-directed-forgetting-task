@@ -1,0 +1,13 @@
+id: H000067
+slug: directed-forgetting-task
+title: Directed Forgetting Task
+acquisition: behavior
+variant: html
+cognitive_domain: [memory, cognitive-control, intentional-forgetting]
+maturity: draft
+version: {release_tag: v0.1.0}
+contracts: {taps: v0.2.0}
+runtime: {profile: web}
+evidence: [https://doi.org/10.1093/cercor/bhm101, https://doi.org/10.3758/BF03210819]
+maintainer: [TaskBeacon]
+
