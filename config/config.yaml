@@ -1,19 +1,19 @@
 subinfo_fields: [{name: subject_id, type: int, constraints: {min: 101, max: 999, digits: 3}}]
 subinfo_mapping: {subject_id: Participant ID, Participant Information: Participant Information, registration_failed: Registration failed, registration_successful: Registration successful, invalid_input: "Invalid {field}"}
 window: {size: [1280, 800], units: deg, screen: 0, bg_color: black, fullscreen: false, monitor_width_cm: 35.5, monitor_distance_cm: 50}
-task: {task_name: Directed Forgetting Task, save_path: ./outputs/web, language: English, voice_enabled: false, total_blocks: 2, total_trials: 180, trial_per_block: 90, conditions: [remember, forget, recognition], study_items_per_cue: 30, recognition_foils: 60, key_list: [f, j], seed_mode: same_across_sub, delta: 0.0, plan_seed: 67067, phase_order: [instruction, study_fixation, study_word, memory_cue, test_instruction, recognition_word, good_bye]}
+task: {task_name: Directed Forgetting Task, save_path: ./outputs/web, language: English, voice_enabled: false, total_blocks: 2, total_trials: 180, trial_per_block: 90, conditions: [remember, forget, recognition], study_items_per_cue: 30, recognition_foils: 60, key_list: [f, j], seed_mode: same_across_sub, delta: 0.0, plan_seed: 67067, demo_per_cue: 6, demo_foils: 12, demo_study_scale: 0.4, phase_order: [instruction, study_fixation, study_word, memory_cue, test_instruction, recognition_word, good_bye]}
 timing: {fixation_duration: 0.5, word_duration: 2.0, cue_duration: 2.0, recognition_duration: 3.0}
 stimuli:
+  demo_instruction: {type: text, font: Arial, text: "Short demo (12 words, faster display). Follow each REMEMBER or FORGET cue. Press SPACE to begin.", color: white, height: 0.75, wrapWidth: 23, pos: [0, 0]}
   instruction: {type: text, font: Arial, text: "Words will appear one at a time. Each word is followed by REMEMBER or FORGET. Try to remember REMEMBER words for a later test and intentionally discard FORGET words.\n\nPress SPACE to begin.", color: white, height: 0.75, wrapWidth: 23, pos: [0, 0]}
   fixation: {type: text, font: Arial, text: "+", color: white, height: 0.7, pos: [0, 0]}
   word: {type: text, font: Arial, text: apple, color: white, height: 1.4, pos: [0, 0]}
   cue_remember: {type: text, font: Arial, text: REMEMBER THIS WORD, color: "#2ec4b6", height: 1.1, pos: [0, 0]}
   cue_forget: {type: text, font: Arial, text: FORGET THIS WORD, color: "#ff6b4a", height: 1.1, pos: [0, 0]}
   test_instruction: {type: text, font: Arial, text: "Recognition test\n\nIgnore the earlier REMEMBER/FORGET cues. Judge every word.\n\nF = OLD     J = NEW\n\nPress SPACE to begin.", color: white, height: 0.75, pos: [0, 0]}
-  good_bye: {type: text, font: Arial, text: "Task complete\n\nRemember-word hits: {remember}\nForget-word hits: {forget}\nDirected-forgetting effect: {effect}\nNew-word false alarms: {false_alarm}\n\nPress SPACE to exit.", color: white, height: 0.72, pos: [0, 0]}
+  good_bye: {type: text, font: Arial, text: "Task complete\n\nRemember-word hits: {remember}\nForget-word hits: {forget}\nDirected-forgetting effect: {effect}\nNew-word false alarms: {false_alarm}\nNo response: {timeouts}\n\nPress SPACE to exit.", color: white, height: 0.72, pos: [0, 0]}
 triggers:
   map: {experiment_start: 1, block_start: 10, fixation: 20, study_word: 21, cue_remember: 30, cue_forget: 31, recognition_old: 40, recognition_new: 41, old_response: 50, new_response: 51, recognition_timeout: 52, block_end: 90, experiment_end: 99}
   driver: {type: browser_event}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}
-
